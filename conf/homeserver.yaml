@@ -1019,19 +1019,31 @@ enable_group_creation: {{ enable_group_creation }}
 experimental_features:
     # MSC3266: Room summary API. Used for knocking over federation
     msc3266_enabled: true
+    # MSC 4028: Turn on push notifications for encrypted messages
+    msc4028_push_encrypted_events: true
+    # MSC4140: Delayed events are required for proper call participation signalling. If disabled it is very likely that you end up with stuck calls in Matrix rooms
+    msc4140_enabled: true
+    # MSC4143: MatrixRTC. For historical reasons this flag enables the transports
+    # endpoint defined in MSC4519.
+    msc4143_enabled: true
     # MSC4222: needed for syncv2 state_after. This allows clients to
     # correctly track the state of the room.
     msc4222_enabled: true
-    # MSC4140: Delayed events are required for proper call participation signalling. If disabled it is very likely that you end up with stuck calls in Matrix rooms
-    msc4140_enabled: true
     # MSC4502: Extended appservice privileges. Needed by lk-jwt-service (Element call
     # backend running as an application service) for room membership look-up.
     msc4502_enabled: true
     # MSC4512: Appservice request proxying. Routes the MatrixRTC (MSC4195)
     # requests to lk-jwt-service via the registration proxy_prefix/proxy_url.
     msc4512_enabled: true
-    # MSC 4028: Turn on push notifications for encrypted messages
-    msc4028_push_encrypted_events: true
+
+matrix_rtc:
+  transports:
+    # The transport you specify will be made available to clients over the
+    # /_matrix/client/unstable/org.matrix.msc4143/rtc/transports endpoint as
+    # defined in MSC4519.
+    - type: livekit
+      # Replace this with the actual URL of your MatrixRTC Authorization Service
+      livekit_service_url: https://{{ domain }}/livekit/jwt
 
 # The maximum allowed duration by which sent events can be delayed, as
 # per MSC4140.
