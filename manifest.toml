@@ -5,7 +5,7 @@ name = "Synapse"
 description.en = "Instant messaging server which uses Matrix"
 description.fr = "Serveur de messagerie instantané basé sur Matrix"
 
-version = "1.167.0~ynh1"
+version = "1.167.1~ynh1"
 
 maintainers = ["Josué Tille"]
 
@@ -67,20 +67,20 @@ ram.runtime = "3G"
     extract = false
     rename = "lk-jwt-service"
 
-    amd64.url = "https://github.com/element-hq/lk-jwt-service/releases/download/v0.9.0/lk-jwt-service_linux_amd64"
-    amd64.sha256 = "bb0e23dc8ae3d256a51cb70cfc7551b0023e8c4cbcf02bad55d62a546b1afe35"
-    arm64.url = "https://github.com/element-hq/lk-jwt-service/releases/download/v0.9.0/lk-jwt-service_linux_arm64"
-    arm64.sha256 = "9305dbfe26f835455283f1b82124ebe101236e035066d9a629141160dada24b0"
+    amd64.url = "https://github.com/element-hq/lk-jwt-service/releases/download/v0.11.0/lk-jwt-service_linux_amd64"
+    amd64.sha256 = "7347209558d077322b40a4ae2c73d8e0d9ba9cb8f84bcdacae3b0dc1e897ec05"
+    arm64.url = "https://github.com/element-hq/lk-jwt-service/releases/download/v0.11.0/lk-jwt-service_linux_arm64"
+    arm64.sha256 = "2883984a197271253e950ba58c63a85e9cf8162e5af944acd573d993b1662527"
 
     [resources.sources.livekit]
     prefetch = true
     extract = true
     in_subdir = false
 
-    amd64.url = "https://github.com/livekit/livekit/releases/download/v1.13.11/livekit_1.13.11_linux_amd64.tar.gz"
-    amd64.sha256 = "1e9ee90ca301e1842b2887fc77cb122759756a9c8aeb4334ee91de3325ec43fb"
-    arm64.url = "https://github.com/livekit/livekit/releases/download/v1.13.11/livekit_1.13.11_linux_arm64.tar.gz"
-    arm64.sha256 = "2af6ce091d6b3c79d1677f8ff1bbb91a8007f40b2325c059b52d38383c0830b6"
+    amd64.url = "https://github.com/livekit/livekit/releases/download/v1.14.1/livekit_1.14.1_linux_amd64.tar.gz"
+    amd64.sha256 = "29343c0fec9fd0ef87e68fd339eb7aae4b8c9c22217db7b5695bb0290f91eb54"
+    arm64.url = "https://github.com/livekit/livekit/releases/download/v1.14.1/livekit_1.14.1_linux_arm64.tar.gz"
+    arm64.sha256 = "b1c0e69aee187f43b31bf819abd269458a1d592cea10a6b2e7b839739740d21b"
 
     [resources.system_user]
     allow_email = true
